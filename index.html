@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AYUSH STORE</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f8f8f8;
+}
+
+header {
+    background: black;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 40px;
+}
+
+.product {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.product h3 {
+    margin: 10px 0;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    background: black;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #333;
+}
+
+.out {
+    background: #999 !important;
+    cursor: not-allowed;
+}
+
+.cart {
+    font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h2>AYUSH STORE</h2>
+    <div class="cart">Cart: <span id="cart-count">0</span></div>
+</header>
+
+<section class="products">
+
+    <div class="product">
+        <h3>Classic Hoodie</h3>
+        <p>$49</p>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <h3>Minimal T-Shirt</h3>
+        <p>$29</p>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <h3>Oversized Jacket</h3>
+        <p>$89</p>
+        <button onclick="outOfStock(this)">Add to Cart</button>
+    </div>
+
+</section>
+
+<script>
+let count = 0;
+
+function addToCart() {
+    count++;
+    document.getElementById("cart-count").innerText = count;
+}
+
+function outOfStock(button) {
+    button.innerText = "Out of Stock";
+    button.classList.add("out");
+    button.disabled = true;
+}
+</script>
+
+</body>
+</html>
