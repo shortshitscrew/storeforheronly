@@ -2,108 +2,185 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>AYUSH STORE</title>
+<title>[Insert Brand Name]</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <style>
-body {
+* {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f8f8f8;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-header {
-    background: black;
+body {
+    font-family: Helvetica, Arial, sans-serif;
+    background: #0d0d0d;
     color: white;
-    padding: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    line-height: 1.6;
 }
+
+section {
+    padding: 100px 10%;
+}
+
+h1, h2, h3 {
+    font-weight: 600;
+    letter-spacing: -1px;
+}
+
+p {
+    color: #aaa;
+    max-width: 600px;
+}
+
+/* HERO */
+
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero h1 {
+    font-size: 64px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 20px;
+    color: #ccc;
+}
+
+/* ABOUT */
+
+.about h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.about-section {
+    margin-bottom: 60px;
+}
+
+.about-section h3 {
+    margin-bottom: 15px;
+    font-size: 24px;
+    color: white;
+}
+
+/* PRODUCTS */
 
 .products {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
-    padding: 40px;
+    gap: 30px;
 }
 
-.product {
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+.product-card {
+    background: #111;
+    padding: 30px;
+    border: 1px solid #222;
+    transition: 0.3s ease;
+}
+
+.product-card:hover {
+    border-color: white;
+}
+
+.product-card h3 {
+    margin-bottom: 10px;
+}
+
+.product-card p {
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 60px 10%;
+    border-top: 1px solid #222;
     text-align: center;
-}
-
-.product h3 {
-    margin: 10px 0;
-}
-
-button {
-    padding: 10px 15px;
-    border: none;
-    background: black;
-    color: white;
-    cursor: pointer;
-    border-radius: 5px;
-}
-
-button:hover {
-    background: #333;
-}
-
-.out {
-    background: #999 !important;
-    cursor: not-allowed;
-}
-
-.cart {
-    font-size: 16px;
+    color: #777;
+    font-size: 14px;
 }
 </style>
 </head>
+
 <body>
 
-<header>
-    <h2>AYUSH STORE</h2>
-    <div class="cart">Cart: <span id="cart-count">0</span></div>
-</header>
+<!-- HERO -->
+<section class="hero">
+    <h1>High-Performance Irony.</h1>
+    <p>
+        Premium streetwear for the chronically online.
+        From deadpan minimalist basics to the chaotic energy
+        of your favorite memes.
+    </p>
+</section>
 
-<section class="products">
+<!-- ABOUT -->
+<section class="about">
 
-    <div class="product">
-        <h3>Classic Hoodie</h3>
-        <p>$49</p>
-        <button onclick="addToCart()">Add to Cart</button>
+    <div class="about-section">
+        <h2>The Vision</h2>
+        <p>
+            We started [Insert Brand Name] because we were tired of boring clothes.
+            We live in a world where a "Deadbear" logo and a kitten wearing a pink bow
+            both deserve a place in your rotation.
+            We don’t pick sides; we just make sure the quality is as high as the irony.
+        </p>
     </div>
 
-    <div class="product">
-        <h3>Minimal T-Shirt</h3>
-        <p>$29</p>
-        <button onclick="addToCart()">Add to Cart</button>
+    <div class="about-section">
+        <h2>The Aesthetic</h2>
+        <p>
+            Our collection is built on contrast.
+            We take the high-end, heavyweight silhouettes of modern streetwear
+            and mash them up with the internet’s weirdest subcultures.
+            Whether you’re going stealth mode in tonal black-on-black
+            or making a statement with an "Alpha" graphic,
+            our pieces are designed to be the loudest thing in the room—
+            even when they’re silent.
+        </p>
     </div>
 
-    <div class="product">
-        <h3>Oversized Jacket</h3>
-        <p>$89</p>
-        <button onclick="outOfStock(this)">Add to Cart</button>
+    <div class="about-section">
+        <h2>The Standard</h2>
+        <p><strong>Boxy, Oversized Fits:</strong> Because the 90s were right about silhouettes.</p>
+        <p><strong>Premium Prints:</strong> Graphics that won’t peel off after three washes.</p>
+        <p><strong>Ethically Sourced:</strong> Good vibes only, from the cotton field to your front door.</p>
     </div>
 
 </section>
 
-<script>
-let count = 0;
+<!-- PRODUCT PREVIEW -->
+<section>
+    <h2 style="margin-bottom: 40px;">Featured Pieces</h2>
 
-function addToCart() {
-    count++;
-    document.getElementById("cart-count").innerText = count;
-}
+    <div class="products">
+        <div class="product-card">
+            <h3>Stealth Hoodie</h3>
+            <p>Heavyweight cotton. Minimal logo. Maximum presence.</p>
+        </div>
 
-function outOfStock(button) {
-    button.innerText = "Out of Stock";
-    button.classList.add("out");
-    button.disabled = true;
-}
-</script>
+        <div class="product-card">
+            <h3>Deadbear Tee</h3>
+            <p>Soft structure. Hard irony.</p>
+        </div>
+
+        <div class="product-card">
+            <h3>Alpha Graphic Crewneck</h3>
+            <p>For those who understand the joke.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    "If you get the joke, you get the brand. If you don't, it still looks cool."
+</footer>
 
 </body>
 </html>
